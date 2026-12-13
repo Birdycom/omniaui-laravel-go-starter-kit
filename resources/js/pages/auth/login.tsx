@@ -34,19 +34,20 @@ export default function Login({ status, canResetPassword, demo }: Props) {
                                     name="email"
                                     required
                                     autoFocus
-                                    tabIndex={1}
                                     autoComplete="email"
                                     placeholder="email@example.com"
                                     defaultValue={demo?.email}
+                                    aria-invalid={errors.email ? true : undefined}
+                                    aria-describedby={errors.email ? 'email-error' : undefined}
                                 />
-                                <InputError message={errors.email} />
+                                <InputError id="email-error" message={errors.email} />
                             </div>
 
                             <div className="gap-0.5 grid">
                                 <div className="align-items-center flex">
                                     <Label htmlFor="password">Password</Label>
                                     {canResetPassword && (
-                                        <TextLink href={request()} className="font-0.8 ml-auto" tabIndex={5}>
+                                        <TextLink href={request()} className="font-0.8 ml-auto">
                                             Forgot your password?
                                         </TextLink>
                                     )}
@@ -55,23 +56,23 @@ export default function Login({ status, canResetPassword, demo }: Props) {
                                     id="password"
                                     name="password"
                                     required
-                                    tabIndex={2}
                                     autoComplete="current-password"
                                     placeholder="Password"
                                     defaultValue={demo?.password}
+                                    aria-invalid={errors.password ? true : undefined}
+                                    aria-describedby={errors.password ? 'password-error' : undefined}
                                 />
-                                <InputError message={errors.password} />
+                                <InputError id="password-error" message={errors.password} />
                             </div>
 
                             <div className="align-items-center space-x-3 flex">
-                                <Checkbox id="remember" name="remember" tabIndex={3} />
+                                <Checkbox id="remember" name="remember" />
                                 <Label htmlFor="remember">Remember me</Label>
                             </div>
 
                             <Button
                                 type="submit"
                                 className="mt-1 w-full"
-                                tabIndex={4}
                                 disabled={processing}
                                 data-test="login-button"
                             >
@@ -81,10 +82,7 @@ export default function Login({ status, canResetPassword, demo }: Props) {
                         </div>
 
                         <div className="font-0.8 app-fg-muted text-center">
-                            Don't have an account?{' '}
-                            <TextLink href={register()} tabIndex={5}>
-                                Sign up
-                            </TextLink>
+                            Don't have an account? <TextLink href={register()}>Sign up</TextLink>
                         </div>
                     </>
                 )}

@@ -55,6 +55,7 @@ export default function Dashboard() {
             <div className="app-dashboard">
                 <Heading
                     level={1}
+                    className="wrap-anywhere"
                     title={`Welcome back, ${auth.user.name}`}
                     description="Here is what happens in your app today."
                 />

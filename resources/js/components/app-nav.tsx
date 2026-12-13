@@ -18,12 +18,12 @@ export const mainNavItems: NavItem[] = [
 export const footerNavItems: NavItem[] = [
     {
         title: 'Repository',
-        href: 'https://github.com/Birdycom/omniaui-react-starter-kit',
+        href: 'https://github.com/Birdycom/omniaui-laravel-go-starter-kit',
         icon: 'mdi:github',
     },
     {
         title: 'Documentation',
-        href: 'https://omniaui.eu/ui/frameworks-react',
+        href: 'https://laravel.com/go/docs',
         icon: 'mdi:book-open-variant-outline',
     },
 ];

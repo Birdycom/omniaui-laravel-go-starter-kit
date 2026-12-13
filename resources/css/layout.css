@@ -176,7 +176,7 @@
     .app-danger-box-text {
         display: grid;
         gap: 0.5rem;
-        color: light-dark(var(--color-red-60), oklch(from var(--oc-destructive) max(l, 0.75) c h));
+        color: light-dark(var(--color-red-70), oklch(from var(--oc-destructive) max(l, 0.75) c h));
     }
     .app-danger-box-text p {
         margin: 0;
@@ -232,6 +232,7 @@
     /* Dashboard */
     .app-dashboard {
         display: grid;
+        grid-template-columns: minmax(0, 1fr);
         gap: 1.5rem;
     }
     .app-dashboard-grid {

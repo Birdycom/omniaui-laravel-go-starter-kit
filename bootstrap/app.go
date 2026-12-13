@@ -38,6 +38,8 @@ func Options() laravel.Options {
 			// The frontend writes these two cookies itself, without encryption.
 			m.Replace(middleware.EncryptCookies{Except: []string{"appearance", "sidebar_state"}})
 
+			// web.Back() and failed validation redirect to the Referer: ignore one from another site.
+			m.Web.Append(web.MiddlewareFunc(sameHostReferer))
 			m.Web.Append(auth.Session[models.User]{})
 
 			m.Web.Append(inertia.Middleware{

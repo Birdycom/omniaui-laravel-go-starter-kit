@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useFlashToast } from '@/hooks/use-flash-toast';
 
 // Toasts with the OmniaUI toast markup. toast.success('Saved') anywhere; <Toaster /> renders them once in app.tsx.
 type Item = { id: number; variant: 'success' | 'error' | 'info'; title: string };
@@ -12,6 +13,8 @@ const push = (variant: Item['variant']) => (title: string) => listeners.forEach(
 export const toast = Object.assign(push('info'), { success: push('success'), error: push('error'), info: push('info'), warning: push('info') });
 
 export function Toaster() {
+    useFlashToast();
+
     const [items, setItems] = useState<Item[]>([]);
 
     useEffect(() => {
