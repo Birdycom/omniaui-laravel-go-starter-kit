@@ -1,0 +1,24 @@
+/* Layer order: webicon default size, OmniaUI components, this kit's layout rules, then the OmniaCSS utilities (a utility class wins). */
+@layer webicons, omniaui, app, omnia;
+
+/* Your brand: theme token overrides. */
+@import './theme.css';
+@import './layout.css';
+
+/* OmniaUI components and blocks, then the OmniaCSS utilities. Both are pruned to what the app uses. */
+@omniaui;
+@omnia;
+
+/* The OmniaCSS webicons (<iconify-icon>, see components/icon.tsx): 1.25rem unless a class sizes them. */
+@layer webicons {
+    iconify-icon {
+        inline-size: 1.25rem;
+        block-size: 1.25rem;
+        flex-shrink: 0;
+    }
+}
+
+/* The app font, loaded in vite.config.ts. */
+:root {
+    --oc-font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+}
