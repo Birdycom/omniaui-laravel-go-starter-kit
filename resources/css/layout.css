@@ -222,7 +222,8 @@
         min-block-size: 12rem;
         padding: 1rem;
         border-radius: var(--oc-radius);
-        background: #fff;
+        /* The QR code stays black on white in both themes, so every authenticator app can read it. */
+        background: oklch(1 0 0);
     }
     .app-qr svg {
         inline-size: 12rem;
@@ -276,38 +277,43 @@
     .app-welcome .oc-block-features-grid {
         grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
     }
-    .app-welcome .oc-block-feature-icon iconify-icon {
-        inline-size: 1.5rem;
-        block-size: 1.5rem;
+    /* Four steps: two per row on a tablet, the step number clear of the title, long words wrap. */
+    .app-welcome .oc-steps,
+    .app-welcome .oc-steps:has(> li:nth-child(4):last-child) {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    }
+    .app-welcome .oc-steps h3 {
+        padding-inline-end: 2rem;
+    }
+    .app-welcome .oc-steps :is(h3, p) {
+        overflow-wrap: anywhere;
+    }
+    .app-welcome .oc-block-feature-card p {
+        text-wrap: balance;
+    }
+
+    /* Steps: a flat tick in the primary color instead of the brand gradient. */
+    .app-welcome .oc-steps > li::before {
+        background: var(--oc-primary);
+    }
+    /* The call to action lines up with the other sections (same width as the bar, the cards and the footer). */
+    .app-welcome .oc-block-cta {
+        max-width: min(72rem, 100% - 2rem);
     }
     .app-welcome-code {
-        position: relative;
-        padding: 2rem 1rem;
+        min-inline-size: 0;
     }
-    /* A terminal stays dark, also in the light theme: the dark-theme text colors, set directly. */
+    /* A terminal stays dark, also in the light theme: the dark-theme text colors, set directly. Flat: no shadow. */
     .app-welcome-code .oc-code-window {
         color-scheme: dark;
+        box-shadow: none;
+        backdrop-filter: none;
     }
     .app-welcome-code .oc-code-window__body {
         color: var(--color-frostblue-10);
     }
     .app-welcome-code .oc-code-window__title {
         color: var(--color-mistblue-70);
-    }
-    .app-welcome-code > .oc-icon-tile {
-        position: absolute;
-        z-index: 1;
-    }
-    .app-welcome-code > .oc-icon-tile:nth-child(1) {
-        inset: 0 auto auto 8%;
-    }
-    .app-welcome-code > .oc-icon-tile:nth-child(2) {
-        inset: 0.5rem 4% auto auto;
-        animation-delay: -2s;
-    }
-    .app-welcome-code > .oc-icon-tile:nth-child(3) {
-        inset: auto 10% 0 auto;
-        animation-delay: -4s;
     }
     .app-welcome-code .oc-code-window__body {
         overflow-x: auto;
