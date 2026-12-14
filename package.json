@@ -15,10 +15,10 @@
         "check:css": "node scripts/check-css-classes.mjs"
     },
     "dependencies": {
-        "@birdycom/omniacss": "^0.18.1",
-        "@birdycom/omniaui": "^0.18.1",
-        "@birdycom/omniaui-blocks": "^0.18.1",
-        "@birdycom/omniaui-react": "^0.18.1",
+        "@birdycom/omniacss": "^0.19.0",
+        "@birdycom/omniaui": "^0.19.0",
+        "@birdycom/omniaui-blocks": "^0.19.0",
+        "@birdycom/omniaui-react": "^0.19.0",
         "@inertiajs/react": "^3.8.0",
         "@inertiajs/vite": "^3.8.0",
         "@types/react": "^19.3.0",
