@@ -6,32 +6,26 @@ import { register } from '@/routes';
 
 const features = [
     {
-
         title: 'Authentication',
         text: 'Log in, register, forgot and reset password, e-mail verification.',
     },
     {
-
         title: 'Dashboard',
         text: 'KPI tiles, a chart and a table to start from.',
     },
     {
-
         title: 'Tests',
         text: 'Feature tests for every screen: run them with go test.',
     },
     {
-
         title: 'Settings',
         text: 'Profile, password, appearance and account deletion.',
     },
     {
-
         title: 'Light and dark',
         text: 'Follows the system, or the choice saved in the settings.',
     },
     {
-
         title: 'Webicons',
         text: 'MDI, Material Symbols, flags, spinners and more: only the icons you use are bundled.',
     },
@@ -142,9 +136,7 @@ export default function Welcome() {
                     <div className="oc-container oc-split">
                         <div>
                             <p className="oc-eyebrow">Laravel for Go · Inertia · React · OmniaUI</p>
-                            <h1 className="oc-display">
-                                Your app starts here.
-                            </h1>
+                            <h1 className="oc-display">Your app starts here.</h1>
                             <p className="oc-lead">
                                 Sign-in, email verification, password reset and settings are ready, served by Laravel
                                 for Go. Every screen is built with OmniaCSS utilities and OmniaUI React components: no
@@ -205,9 +197,7 @@ export default function Welcome() {
                 <section className="oc-section-pad oc-section-pad--tight">
                     <div className="oc-container">
                         <p className="oc-eyebrow">Make it yours</p>
-                        <h2 className="oc-display oc-display--md">
-                            From install to launch.
-                        </h2>
+                        <h2 className="oc-display oc-display--md">From install to launch.</h2>
                         <ol className="oc-steps wrap-anywhere">
                             {steps.map((step) => (
                                 <li key={step.title}>
