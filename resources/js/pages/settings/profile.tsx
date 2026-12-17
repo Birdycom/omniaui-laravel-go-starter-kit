@@ -23,7 +23,7 @@ export default function Profile({ mustVerifyEmail, status }: { mustVerifyEmail: 
 
             <h1 className="sr-only">Profile settings</h1>
 
-            <div className="space-y-6">
+            <div className="space-y-1.5">
                 <Heading variant="small" title="Profile" description="Update your name and email address" />
 
                 <Form
@@ -31,7 +31,7 @@ export default function Profile({ mustVerifyEmail, status }: { mustVerifyEmail: 
                     options={{
                         preserveScroll: true,
                     }}
-                    className="space-y-6"
+                    className="space-y-1.5"
                 >
                     {({ processing, errors }) => (
                         <>

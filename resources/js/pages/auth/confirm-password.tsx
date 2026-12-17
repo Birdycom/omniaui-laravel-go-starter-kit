@@ -13,7 +13,7 @@ export default function ConfirmPassword() {
 
             <Form {...store.form()} resetOnSuccess={['password']}>
                 {({ processing, errors }) => (
-                    <div className="space-y-6">
+                    <div className="space-y-1.5">
                         <div className="gap-0.5 grid">
                             <Label htmlFor="password">Password</Label>
                             <PasswordInput

@@ -11,12 +11,12 @@ export default function AuthSplitLayout({ children, title, description }: AuthLa
             <div className="none app-surface-muted p-2.5 text-white lg:flex relative h-full flex-col dark:border-r">
                 <div className="inset-0 bg-black-30 absolute" />
                 <Link href={home()} className="align-items-center font-1.1 font-medium relative z-20 flex">
-                    <AppLogoIcon className="mr-0.5 size-8 text-white fill-current" />
+                    <AppLogoIcon className="mr-0.5 size-2 text-white fill-current" />
                     {name}
                 </Link>
             </div>
             <div className="lg:p-2 w-full">
-                <div className="m-inline-auto space-y-6 flex w-full flex-col justify-center">
+                <div className="m-inline-auto space-y-1.5 flex w-full flex-col justify-center">
                     <Link href={home()} className="align-items-center lg:hidden relative z-20 flex justify-center">
                         <AppLogoIcon className="h-2.5 text-black sm:h-12 fill-current" />
                     </Link>

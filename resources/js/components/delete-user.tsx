@@ -53,7 +53,7 @@ export default function DeleteUser() {
                             }}
                             onError={() => passwordInput.current?.focus()}
                             resetOnSuccess
-                            className="space-y-6"
+                            className="space-y-1.5"
                         >
                             {({ resetAndClearErrors, processing, errors }) => (
                                 <>
