@@ -5,7 +5,7 @@ import type { AuthLayoutProps } from '@/types';
 
 export default function AuthSimpleLayout({ children, title, description }: AuthLayoutProps) {
     return (
-        <div className="align-items-center gap-1.5 p-1.5 md:p-10 flex min-h-svh flex-col justify-center">
+        <div className="align-items-center gap-1.5 p-1.5 md:p-2.5 flex min-h-svh flex-col justify-center">
             <div className="max-w-sm w-full">
                 <div className="gap-2 flex flex-col">
                     <div className="align-items-center gap-1 flex flex-col">
