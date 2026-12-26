@@ -32,8 +32,13 @@ func Options() laravel.Options {
 		},
 		Middleware: func(m *laravel.Middleware, cfg *config.Config) {
 			// A reverse proxy on the same machine (Laravel Herd, nginx) terminates HTTPS: trust its X-Forwarded-*
-			// headers so redirects and links keep https://. List your load balancer here in production.
+			// headers so redirects and links keep https://. List your load balancer here in production, or
+			// forceHTTPS sees every request as plain HTTP and redirects without end.
 			m.Proxies = []string{"127.0.0.1", "::1"}
+
+			if cfg.App.Env == config.Production {
+				m.Global.Prepend(web.MiddlewareFunc(forceHTTPS))
+			}
 
 			// The frontend writes these two cookies itself, without encryption.
 			m.Replace(middleware.EncryptCookies{Except: []string{"appearance", "sidebar_state"}})

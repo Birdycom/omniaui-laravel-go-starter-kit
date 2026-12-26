@@ -58,6 +58,12 @@ bundles only the icons you use, so the app never calls the Iconify API. Find nam
 The pages call small route helpers in `resources/js/routes` (`login.form()`, `profile.update.url()` …) that match
 `routes/web.go`. Add a helper there when you add a route.
 
+## HTTPS
+
+With `APP_ENV=production` the app only runs over HTTPS: plain HTTP is redirected (except the health check `/up`) and browsers
+remember it for a year (`Strict-Transport-Security`). So your server needs a certificate before the first visitor. Local
+development stays on HTTP. Behind a load balancer, add its address to `m.Proxies` in `bootstrap/app.go`; without it the app keeps redirecting.
+
 ## AI assistants
 
 ```bash
